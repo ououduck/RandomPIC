@@ -1,6 +1,6 @@
 # RandomPIC
 
-基于 Cloudflare Pages 404 规则与 GitHub Actions 自动构建的随机图 API。
+基于 Cloudflare Pages 404 规则与 GitHub Actions 手动构建部署的随机图 API。
 
 访问 `https://randompic.pldduck.com/ecy-v` 之类的地址即可获得一张随机图片。
 
@@ -34,7 +34,7 @@ RandomPIC/
 └── dist/                 # 构建产物（由 gen_pic.py 生成，不提交到仓库）
 ```
 
-新增图片分类时，只需在 `pic/` 下新建一个子文件夹并放入图片，推送到仓库即可，构建脚本与 Cloudflare 规则无需改动。
+新增图片分类时，只需在 `pic/` 下新建一个子文件夹并放入图片，推送到仓库后手动运行 GitHub Actions workflow 即可部署，构建脚本与 Cloudflare 规则无需改动。
 
 ## 本地构建
 
@@ -50,7 +50,7 @@ python gen_pic.py
 
 ### 1. 创建 Pages 项目
 
-在 Cloudflare Dashboard 中创建 Pages 项目（选择 "Direct Upload" 即可，构建由 GitHub Actions 完成），记录项目名称（例如 `d-randompic`）。
+在 Cloudflare Dashboard 中创建 Pages 项目（选择 "Direct Upload" 即可，构建由 GitHub Actions 完成），记录项目名称（例如 `randompic`）。
 
 ### 2. 配置 404 规则
 
@@ -77,11 +77,11 @@ concat(http.request.uri.path, "/", substring(uuidv4(cf.random_seed), 0, 3), ".jp
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token，需具备 Pages 编辑权限 |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 账号 ID（Dashboard 首页右下角可查看） |
 
-> 可选：若 Pages 项目名不是 `d-randompic`，可在仓库的 Variables 中新增 `CLOUDFLARE_PROJECT_NAME` 并填入实际项目名；workflow 会优先使用该变量。
+> 可选：若 Pages 项目名不是 `randompic`，可在仓库的 Variables 中新增 `CLOUDFLARE_PROJECT_NAME` 并填入实际项目名；workflow 会优先使用该变量。
 
-## 自动构建与部署
+## 手动构建与部署
 
-`.github/workflows/deploy.yml` 中的 GitHub Actions 会在每次提交（push）后自动执行：
+`.github/workflows/deploy.yml` 仅支持手动运行；推送代码不会自动触发构建或部署。需要部署时，在 GitHub 仓库中打开 **Actions**，选择 **Build and Deploy to Cloudflare Pages**，点击 **Run workflow** 并确认运行：
 
 1. 检出代码；
 2. 运行 `gen_pic.py`，生成 `dist/` 构建产物；
