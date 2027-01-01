@@ -1,4 +1,4 @@
-# D-RandomPIC
+# RandomPIC
 
 基于 Cloudflare Pages 404 规则与 GitHub Actions 自动构建的随机图 API。
 
@@ -21,7 +21,7 @@
 ## 目录结构
 
 ```
-D-RandomPIC/
+RandomPIC/
 ├── gen_pic.py            # 构建脚本：生成 dist/ 下的随机图片文件
 ├── index.html            # 演示页面（列出各分类 API 地址）
 ├── 404.html              # 404 响应体
